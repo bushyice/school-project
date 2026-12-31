@@ -36,6 +36,7 @@ string deptCodes[5] = {"ARCH", "CS", "ACF", "MM", "MGT"};
 
 int studentTotal = 0;
 
+int userRole = 0;
 
 int findApp(string number) {
     for (int i = 0; i < studentTotal; i++) {
@@ -592,40 +593,171 @@ void summary() {
     cout << "Waiting for placement: " << waiting << "\n";
 }
 
+
+void studentStatus() {
+    cout << "\n--- Check My Status ---\n";
+
+    int i;
+    cout << "Enter your application index (0 - " << studentTotal - 1 << "): ";
+    cin >> i;
+
+    while (i < 0 || i >= studentTotal) {
+        cout << "Enter a number from 0 to " << studentTotal - 1 << ": ";
+        cin >> i;
+    }
+
+    showStudent(i);
+}
+
+void studentAddedInfo() {
+    addStudent();
+
+    cout << "Your number is " << studentTotal - 1 << ". Use it to check your status." << endl;
+}
+
+void studentMenu() {
+    int choice = -1;
+
+    while (true) {
+        cout << endl << "--- Student Menu ---" << endl;
+        cout << "1. Add my information" << endl;
+        cout << "2. Check my status" << endl;
+        cout << "0. Back" << endl;
+        cout << "Choice: ";
+
+        cin >> choice;
+
+        if (choice == 1) {
+            studentAddedInfo();
+        } else if (choice == 2) {
+            if (studentTotal == 0) {
+                cout << "No students added yet." << endl;
+            } else {
+                studentStatus();
+            }
+        } else if (choice == 0) {
+            break;
+        } else {
+            cout << "Wrong choice." << endl;
+        }
+    }
+}
+
+void admissionMenu() {
+    int choice = -1;
+
+    while (true) {
+        cout << endl << "--- Admission Officer Menu ---" << endl;
+        cout << "1. Review pending applications" << endl;
+        cout << "2. Search a student" << endl;
+        cout << "3. View all students" << endl;
+
+        cout << "0. Back" << endl;
+        cout << "Choice: ";
+
+        cin >> choice;
+
+        if (choice == 1) {
+            admission();
+        } else if (choice == 2) {
+            searchStudent();
+        } else if (choice == 3) {
+            viewStudents();
+        } else if (choice == 0) {
+            break;
+        } else {
+            cout << "Wrong choice." << endl;
+        }
+    }
+}
+
+void registryMenu() {
+    int choice = -1;
+
+    while (true) {
+        cout << endl << "--- Registry Officer Menu ---" << endl;
+        cout << "1. Register a student" << endl;
+        cout << "2. Search a student" << endl;
+        cout << "3. View all students" << endl;
+
+        cout << "4. Summary" << endl;
+
+        cout << "0. Back" << endl;
+        cout << "Choice: ";
+
+        cin >> choice;
+
+        if (choice == 1) {
+            registerStudent();
+        } else if (choice == 2) {
+            searchStudent();
+        } else if (choice == 3) {
+            viewStudents();
+        } else if (choice == 4) {
+            summary();
+        } else if (choice == 0) {
+            break;
+        } else {
+            cout << "Wrong choice." << endl;
+        }
+    }
+}
+
+void departmentMenu() {
+    int choice = -1;
+
+    while (true) {
+        cout << endl << "--- Department Officer Menu ---" << endl;
+        cout << "1. Place a student" << endl;
+        cout << "2. Placement results" << endl;
+        cout << "3. Search a student" << endl;
+
+        cout << "0. Back" << endl;
+        cout << "Choice: ";
+
+        cin >> choice;
+
+        if (choice == 1) {
+            placeStudent();
+        } else if (choice == 2) {
+            placementResults();
+        } else if (choice == 3) {
+            searchStudent();
+        } else if (choice == 0) {
+            break;
+        } else {
+            cout << "Wrong choice." << endl;
+        }
+    }
+}
+
 int main() {
     cout << "HEUC Student Registration System" << endl;
 
     int choice = -1;
     while (true) {
-        cout << endl << "1. Add student" << endl;
-        cout << "2. View all students" << endl;
-        cout << "3. Search student" << endl;
-        cout << "4. Admission" << endl;
-        cout << "5. Register student" << endl;
-        cout << "6. Department placement" << endl;
-        cout << "7. Placement results" << endl;
-        cout << "8. Summary" << endl;
+        cout << endl << "--- Select Role ---" << endl;
+        cout << "1. Student" << endl;
+        cout << "2. Admission officer" << endl;
+        cout << "3. Registry officer" << endl;
+        cout << "4. Department officer" << endl;
 
         cout << "0. Exit" << endl;
         cout << "Choice: ";
         cin >> choice;
 
         if (choice == 1) {
-            addStudent();
+            userRole = 1;
+            studentMenu();
         } else if (choice == 2) {
-            viewStudents();
+            userRole = 2;
+            admissionMenu();
         } else if (choice == 3) {
-            searchStudent();
+            userRole = 3;
+            registryMenu();
         } else if (choice == 4) {
-            admission();
-        } else if (choice == 5) {
-            registerStudent();
-        } else if (choice == 6) {
-            placeStudent();
-        } else if (choice == 7) {
-            placementResults();
-        } else if (choice == 8) {
-            summary();
+            userRole = 4;
+            departmentMenu();
         } else if (choice == 0) {
             cout << "Program closed." << endl;
             break;
